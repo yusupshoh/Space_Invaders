@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Space_Invaders.MainPage"
+             BackgroundColor="Black">
+
+    <AbsoluteLayout x:Name="GameCanvas">
+
+        <Image Source="background_space.png" 
+               Aspect="AspectFill"
+               AbsoluteLayout.LayoutBounds="0,0,1,1" 
+               AbsoluteLayout.LayoutFlags="All" />
+
+        <Image x:Name="PlayerRocket"
+               Source="raketa.png"
+               WidthRequest="100" HeightRequest="100"
+               AbsoluteLayout.LayoutFlags="All"
+               AbsoluteLayout.LayoutBounds="0.5, 0.95, 0.25, 0.15" />
+
+        <ImageButton x:Name="LeftButton" Source="left.png" 
+                     WidthRequest="120" HeightRequest="120" ZIndex="5" 
+                     AbsoluteLayout.LayoutBounds="0.05, 0.98, 0.3, 0.15" 
+                     AbsoluteLayout.LayoutFlags="All" 
+                     Clicked="OnLeftButtonClicked"/>
+
+        <ImageButton x:Name="RightButton" Source="right.png" 
+                     WidthRequest="120" HeightRequest="120" ZIndex="5"
+                     AbsoluteLayout.LayoutBounds="0.95, 0.98, 0.3, 0.15" 
+                     AbsoluteLayout.LayoutFlags="All" 
+                     Clicked="OnRightButtonClicked"/>
+
+        <ImageButton x:Name="PauseButton" Source="pause.png" 
+                     WidthRequest="60" HeightRequest="60" 
+                     BackgroundColor="Transparent" Clicked="OnPauseClicked"
+                     AbsoluteLayout.LayoutFlags="All" 
+                     AbsoluteLayout.LayoutBounds="0.98, 0.02, 0.15, 0.08" />
+
+        <ContentView x:Name="StartOverlay" IsVisible="True" 
+                     AbsoluteLayout.LayoutBounds="0,0,1,1" 
+                     AbsoluteLayout.LayoutFlags="All" ZIndex="15">
+            <Grid BackgroundColor="#EE000000">
+
+                <ImageButton x:Name="PlayButton" 
+                             Source="play.png" 
+                             WidthRequest="250" HeightRequest="250" 
+                             BackgroundColor="Transparent" 
+                             Clicked="OnPlayClicked" 
+                             VerticalOptions="Center" 
+                             HorizontalOptions="Center" />
+
+                <ScrollView x:Name="DifficultyMenu" IsVisible="False" VerticalOptions="Center">
+                    <VerticalStackLayout Spacing="15" HorizontalOptions="Center" Padding="20">
+                        <Label Text="DARAJANI TANLANG" TextColor="White" FontSize="28" 
+                               FontAttributes="Bold" HorizontalTextAlignment="Center" Margin="0,0,0,15"/>
+
+                        <Button Text="EASY" WidthRequest="220" HeightRequest="70" FontSize="25" 
+                                BackgroundColor="#27ae60" CornerRadius="15" 
+                                Clicked="OnDifficultyClicked" CommandParameter="Easy" />
+
+                        <Button Text="NORMAL" WidthRequest="220" HeightRequest="70" FontSize="25" 
+                                BackgroundColor="#f39c12" CornerRadius="15" 
+                                Clicked="OnDifficultyClicked" CommandParameter="Normal" />
+
+                        <Button Text="HARD" WidthRequest="220" HeightRequest="70" FontSize="25" 
+                                BackgroundColor="#c0392b" CornerRadius="15" 
+                                Clicked="OnDifficultyClicked" CommandParameter="Hard" />
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Grid>
+        </ContentView>
+
+        <ContentView x:Name="MenuOverlay" IsVisible="False" 
+                     AbsoluteLayout.LayoutBounds="0,0,1,1" 
+                     AbsoluteLayout.LayoutFlags="All" ZIndex="20">
+            <Grid BackgroundColor="#AA000000">
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="10">
+                    <Label x:Name="MenuTitleLabel" Text="PAUZA" TextColor="Gold" FontSize="35" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    <Label x:Name="ScoreLabel" Text="Dushmanlar: 0" TextColor="White" FontSize="25" HorizontalTextAlignment="Center" />
+
+                    <Label x:Name="TimeLabel" Text="Vaqt: 00:00" TextColor="LightBlue" FontSize="22" HorizontalTextAlignment="Center" />
+
+                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <ImageButton x:Name="ResumeButton" Source="resume.png" WidthRequest="100" HeightRequest="100" BackgroundColor="Transparent" Clicked="OnResumeClicked" />
+                        <ImageButton x:Name="RestartButton" Source="restart.png" WidthRequest="100" HeightRequest="100" BackgroundColor="Transparent" Clicked="OnRestartClicked" />
+                    </HorizontalStackLayout>
+
+                    <Button Text="DARAJA" WidthRequest="100" HeightRequest="45" FontSize="14" 
+                            BackgroundColor="#34495e" CornerRadius="8" Clicked="OnChangeDifficultyClicked" />
+                </VerticalStackLayout>
+            </Grid>
+        </ContentView>
+
+    </AbsoluteLayout>
+    
+</ContentPage>
